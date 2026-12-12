@@ -1,0 +1,135 @@
+# CKB_DataProcess Unified LLM Model Registry (v0.3)
+# Non-sensitive metadata only. NEVER place API keys in this file.
+# Capability flags (json_mode, native_search, thinking_mode) are verified via live probes
+# and stored in the external runtime capabilities_snapshot.json, not hardcoded here.
+
+[providers.scnet]
+base_url = "https://api.scnet.cn/api/llm/v1"
+api_key_env = "SCNET_API_KEY"
+
+[providers.bailian]
+base_url = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+api_key_env = "BAILIAN_API_KEY"
+
+# --- Development & Stress-Test Sandbox (EXCLUDED from formal 6-model benchmark table) ---
+[models.scnet_max]
+provider = "scnet"
+model_id = "SCNet-Max"
+family = "SCNet"
+tier = "sandbox"
+role = "dev_sandbox"
+include_in_formal_benchmark = false
+token_budget_cap = 25000000
+warning_threshold_tokens = 20000000
+reserve_tokens = 10000
+max_output_tokens = 8192
+search_budget_calls = 0
+native_search_policy = "PROBE_ONLY"
+timeout_seconds = 150
+
+# --- Formal 6-Model Symmetric Benchmark Matrix (3 Transparent Families x 2 Tiers) ---
+[models.qwen4_max]
+provider = "bailian"
+model_id = "qwen4-max"
+family = "Qwen"
+tier = "flagship"
+role = "formal_benchmark"
+include_in_formal_benchmark = true
+token_budget_cap = 800000
+warning_threshold_tokens = 600000
+reserve_tokens = 10000
+max_output_tokens = 8192
+search_budget_calls = 40
+native_search_policy = "ALLOWED_IF_VERIFIED"
+timeout_seconds = 150
+
+[models.qwen38_flash]
+provider = "bailian"
+model_id = "qwen3.8-flash"
+family = "Qwen"
+tier = "lightweight"
+role = "formal_benchmark"
+include_in_formal_benchmark = true
+token_budget_cap = 800000
+warning_threshold_tokens = 600000
+reserve_tokens = 10000
+max_output_tokens = 8192
+search_budget_calls = 40
+native_search_policy = "ALLOWED_IF_VERIFIED"
+timeout_seconds = 120
+
+[models.deepseek_v4_pro]
+provider = "bailian"
+model_id = "deepseek-v4-pro-0813"
+family = "DeepSeek"
+tier = "flagship"
+role = "formal_benchmark"
+include_in_formal_benchmark = true
+token_budget_cap = 800000
+warning_threshold_tokens = 600000
+reserve_tokens = 10000
+max_output_tokens = 8192
+search_budget_calls = 20
+native_search_policy = "ALLOWED_IF_VERIFIED"
+timeout_seconds = 180
+
+[models.deepseek_v41_flash]
+provider = "bailian"
+model_id = "deepseek-v4.1-flash"
+family = "DeepSeek"
+tier = "lightweight"
+role = "formal_benchmark"
+include_in_formal_benchmark = true
+token_budget_cap = 800000
+warning_threshold_tokens = 600000
+reserve_tokens = 10000
+max_output_tokens = 8192
+search_budget_calls = 20
+native_search_policy = "ALLOWED_IF_VERIFIED"
+timeout_seconds = 150
+
+[models.glm_54]
+provider = "bailian"
+model_id = "glm-5.4"
+family = "GLM"
+tier = "flagship"
+role = "formal_benchmark"
+include_in_formal_benchmark = true
+token_budget_cap = 800000
+warning_threshold_tokens = 600000
+reserve_tokens = 10000
+max_output_tokens = 8192
+search_budget_calls = 0
+native_search_policy = "FORBIDDEN_UNSUPPORTED"
+timeout_seconds = 150
+
+[models.glm_flash]
+provider = "scnet"
+model_id = "GLM-5.3-Flash"
+family = "GLM"
+tier = "lightweight"
+role = "formal_benchmark"
+include_in_formal_benchmark = true
+token_budget_cap = 80000000
+warning_threshold_tokens = 60000000
+reserve_tokens = 10000
+max_output_tokens = 8192
+search_budget_calls = 0
+native_search_policy = "PROBE_ONLY"
+timeout_seconds = 240
+
+# --- Optional Extension (Master Phase 3 long-literature comparison; excluded from primary 6-model table) ---
+[models.kimi_k31_pro]
+provider = "bailian"
+model_id = "kimi-k3.1-pro"
+family = "Kimi"
+tier = "flagship"
+role = "optional_extension"
+include_in_formal_benchmark = false
+token_budget_cap = 800000
+warning_threshold_tokens = 600000
+reserve_tokens = 10000
+max_output_tokens = 8192
+search_budget_calls = 0
+native_search_policy = "PROBE_ONLY"
+timeout_seconds = 150

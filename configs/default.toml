@@ -1,0 +1,81 @@
+[pipeline]
+max_models_per_target = 3
+candidate_pool_limit = 6
+min_domain_residues = 50
+default_binding_cavity = "orthosteric"
+
+[docker]
+executable = "docker"
+mccs_image = "stcmz/mccs"
+auto_start = true
+startup_timeout_seconds = 120
+command_timeout_seconds = 900
+
+[sybyl]
+sybyl_root_windows = "C:/Users/14602/SYBYL-X2/sybylx2.1.1"
+protomol_threshold = 0.5
+protomol_bloat = 0
+receptor_hydrogen_mode = "ALL"
+timeout_seconds = 300
+
+[pymol]
+pymol_exe_windows = "C:/Users/14602/AppData/Local/Schrodinger/PyMOL2/Scripts/pymol.exe"
+ray_width = 2000
+ray_height = 2000
+timeout_seconds = 180
+
+[dotnet_wf]
+dotnet_exe_windows = "C:/Program Files/dotnet/dotnet.exe"
+wf_root_windows = "C:/RA-KDP/GenericComputationPlatform"
+openbabel_dir_windows = "C:/Program Files/OpenBabel-2.4.1"
+host_csproj_relpath = "M7/dotnet_host/CkbWfHost/CkbWfHost.csproj"
+timeout_seconds = 600
+
+[m4_llm]
+# Curation strategy: "deterministic" (legacy Baseline 0 rules) or "hybrid"
+# (deterministic fast-path for simple single-chain Holo; Mode B LLM + whitelist validator
+# + deterministic synthesizer for complex/ambiguous structures).
+curation_mode = "hybrid"
+# Frozen to match ExpA v1 (SCNet-Max) for controlled v1 -> v2 M3 comparison
+default_profile = "scnet_max"
+prompt_version = "v1.0"
+max_tokens = 8192
+include_retained_hetatm_in_pdb = true
+strip_chimeric_fusion_tags = true
+allow_needs_review_synthesis = true
+
+[m3_v2]
+# Frozen Round-2 Holo-priority candidate pool, Top-10 CCD prescreening & ranking config
+strategy_version = "m3_holo_priority_v2.0"
+review_scope_top_k = 10
+max_accepted_holo_per_target = 3
+allow_apo_backfill = false
+# Resolution is strictly for ordering, never a hard <= 3.0 A gate
+include_structures_without_resolution = true
+
+# Tiered target UniProt sequence coverage rules (replaces single hard 50-aa cutoff)
+coverage_high_min_ratio = 0.50
+coverage_high_min_residues = 200
+coverage_medium_min_ratio = 0.20
+coverage_medium_min_residues = 80
+coverage_low_min_residues = 20
+coverage_exclude_max_ratio = 0.15
+
+# Candidate organic small-molecule pre-screening rules (M3 prescreen only; M4 is final gate)
+ccd_rules_version = "ccd_prescreen_v2.0"
+min_candidate_heavy_atoms = 10
+min_candidate_carbon_atoms = 1
+max_candidate_formula_weight = 1500.0
+
+# Explicit ordering keys (transparent & frozen)
+# Top-10 eligible pool scope: folded domains (HIGH/MEDIUM) before LOW fragments, then resolution, then PDB ID
+top10_sort_order = ["domain_bucket", "resolution", "pdb_id"]
+# Candidate Holo queue order (Section 4.3 default): coverage tier -> ligand prescreen confidence -> resolution -> PDB ID
+holo_sort_order = ["coverage_tier", "ligand_prescreen_confidence", "resolution", "pdb_id"]
+
+# Batch RCSB GraphQL API parameters
+rcsb_graphql_url = "https://data.rcsb.org/graphql"
+rcsb_graphql_batch_size = 50
+api_retries = 5
+api_timeout_seconds = 30
+m2_retries = 2

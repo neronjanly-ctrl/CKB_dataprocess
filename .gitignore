@@ -1,0 +1,14 @@
+.env
+*.log
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+data/raw/
+data/output/
+*.zip
+*.tar.gz
+*.parquet
+.vscode/
+.idea/
+.DS_Store

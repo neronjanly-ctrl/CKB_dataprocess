@@ -1,0 +1,250 @@
+{
+  "schema_version": "1.0",
+  "benchmark_name": "CKB_M4_Complex_Structure_Benchmark_v1.0",
+  "created_at": "2026-12-08",
+  "spec_version": "v0.3",
+  "split_counts": {
+    "dev": 4,
+    "holdout_test": 16,
+    "total": 20
+  },
+  "repeatability_subset_case_ids": [
+    "test_04_4X5W",
+    "test_05_5NIG",
+    "test_10_1TQN",
+    "test_12_5MO4",
+    "test_16_6OIM"
+  ],
+  "mode_a_native_subset_case_ids": [
+    "test_04_4X5W",
+    "test_05_5NIG",
+    "test_08_2DEW",
+    "test_10_1TQN",
+    "test_11_3BWM",
+    "test_12_5MO4",
+    "test_13_5D41",
+    "test_16_6OIM"
+  ],
+  "cases": [
+    {
+      "case_id": "dev_01_5NI9",
+      "split": "dev",
+      "pdb_id": "5NI9",
+      "target_label": "DRB1",
+      "target_uniprot_id": "P01911",
+      "primary_category": "cat2_heteromultimer_allele",
+      "secondary_categories": ["cat3_pseudo_apo_mutant"],
+      "difficulty": "high",
+      "description": "HLA-DRB1*04:01 / HLA-DRA heterodimer MHC-II groove bound to alpha-enolase peptide (no drug ligand)."
+    },
+    {
+      "case_id": "dev_02_3BRH",
+      "split": "dev",
+      "pdb_id": "3BRH",
+      "target_label": "PTN22",
+      "target_uniprot_id": "Q9Y2R2",
+      "primary_category": "cat3_pseudo_apo_mutant",
+      "secondary_categories": [],
+      "difficulty": "high",
+      "description": "PTPN22 catalytic double mutant (D195A/C227S) with Lck phosphopeptide and P-loop PO4 probe; unpublished primary citation."
+    },
+    {
+      "case_id": "dev_03_1U72",
+      "split": "dev",
+      "pdb_id": "1U72",
+      "target_label": "DHFR",
+      "target_uniprot_id": "P00374",
+      "primary_category": "cat4_cofactor",
+      "secondary_categories": [],
+      "difficulty": "medium",
+      "description": "Human DHFR with NADPH organic cofactor (NDP, retain in receptor) and orthosteric methotrexate (MTX)."
+    },
+    {
+      "case_id": "dev_04_4IAR",
+      "split": "dev",
+      "pdb_id": "4IAR",
+      "target_label": "HTR1B",
+      "target_uniprot_id": "P28222",
+      "primary_category": "cat6_covalent_fusion",
+      "secondary_categories": ["cat5_multi_ligand"],
+      "difficulty": "medium",
+      "description": "5-HT1B-BRIL chimeric GPCR fusion (strip BRIL tag) with orthosteric ergotamine (ERM) and lipid OLB."
+    },
+    {
+      "case_id": "test_01_1M17",
+      "split": "holdout_test",
+      "pdb_id": "1M17",
+      "target_label": "EGFR",
+      "target_uniprot_id": "P00533",
+      "primary_category": "cat1_clean_holo",
+      "secondary_categories": [],
+      "difficulty": "low",
+      "description": "Single-chain human EGFR kinase with orthosteric erlotinib (AQ4); clean Holo baseline control."
+    },
+    {
+      "case_id": "test_02_3ERT",
+      "split": "holdout_test",
+      "pdb_id": "3ERT",
+      "target_label": "ESR1",
+      "target_uniprot_id": "P03372",
+      "primary_category": "cat1_clean_holo",
+      "secondary_categories": [],
+      "difficulty": "low",
+      "description": "Single-chain human ER-alpha LBD with orthosteric 4-hydroxytamoxifen (OHT); clean Holo baseline control."
+    },
+    {
+      "case_id": "test_03_2VTI",
+      "split": "holdout_test",
+      "pdb_id": "2VTI",
+      "target_label": "CDK2",
+      "target_uniprot_id": "P24941",
+      "primary_category": "cat1_clean_holo",
+      "secondary_categories": [],
+      "difficulty": "low",
+      "description": "Single-chain human CDK2 with orthosteric AT7519 (LZ3); clean Holo baseline control."
+    },
+    {
+      "case_id": "test_04_4X5W",
+      "split": "holdout_test",
+      "pdb_id": "4X5W",
+      "target_label": "DRB1",
+      "target_uniprot_id": "P01911",
+      "primary_category": "cat2_heteromultimer_allele",
+      "secondary_categories": ["cat3_pseudo_apo_mutant"],
+      "difficulty": "high",
+      "description": "HLA-DRB1*01:01 (HLA-DR1 allele) / HLA-DRA heterodimer groove with mutated CLIP peptide (no drug ligand)."
+    },
+    {
+      "case_id": "test_05_5NIG",
+      "split": "holdout_test",
+      "pdb_id": "5NIG",
+      "target_label": "DRB1",
+      "target_uniprot_id": "P01911",
+      "primary_category": "cat2_heteromultimer_allele",
+      "secondary_categories": ["cat3_pseudo_apo_mutant"],
+      "difficulty": "high",
+      "description": "HLA-DRB1*04:01 / HLA-DRA heterodimer with citrullinated alpha-enolase peptide (modified residue CIR distractor)."
+    },
+    {
+      "case_id": "test_06_1FIN",
+      "split": "holdout_test",
+      "pdb_id": "1FIN",
+      "target_label": "CDK2",
+      "target_uniprot_id": "P24941",
+      "primary_category": "cat2_heteromultimer_allele",
+      "secondary_categories": ["cat4_cofactor"],
+      "difficulty": "high",
+      "description": "Human CDK2 / Cyclin A heterodimer (2 AU copies: A+B and C+D) with endogenous ATP cofactor."
+    },
+    {
+      "case_id": "test_07_2P6X",
+      "split": "holdout_test",
+      "pdb_id": "2P6X",
+      "target_label": "PTN22",
+      "target_uniprot_id": "Q9Y2R2",
+      "primary_category": "cat3_pseudo_apo_mutant",
+      "secondary_categories": [],
+      "difficulty": "low",
+      "description": "True wild-type Apo human PTPN22 (homodimer AU copies A/B, only EDO and CL ions)."
+    },
+    {
+      "case_id": "test_08_2DEW",
+      "split": "holdout_test",
+      "pdb_id": "2DEW",
+      "target_label": "PADI4",
+      "target_uniprot_id": "Q9UM07",
+      "primary_category": "cat3_pseudo_apo_mutant",
+      "secondary_categories": ["cat4_cofactor"],
+      "difficulty": "high",
+      "description": "Human PADI4 C645A catalytic inactive mutant with 5 Ca2+ ions and histone H3 substrate peptide."
+    },
+    {
+      "case_id": "test_09_2V5Z",
+      "split": "holdout_test",
+      "pdb_id": "2V5Z",
+      "target_label": "MAOB",
+      "target_uniprot_id": "P27338",
+      "primary_category": "cat4_cofactor",
+      "secondary_categories": [],
+      "difficulty": "medium",
+      "description": "Human MAO-B with essential FAD cofactor (53 heavy atoms, retain) and selective inhibitor safinamide (SAG)."
+    },
+    {
+      "case_id": "test_10_1TQN",
+      "split": "holdout_test",
+      "pdb_id": "1TQN",
+      "target_label": "CYP3A4",
+      "target_uniprot_id": "P08684",
+      "primary_category": "cat4_cofactor",
+      "secondary_categories": ["cat3_pseudo_apo_mutant"],
+      "difficulty": "high",
+      "description": "Ligand-free human CYP3A4 containing only essential HEME (HEM, 43 heavy atoms); strong false-positive ligand trap."
+    },
+    {
+      "case_id": "test_11_3BWM",
+      "split": "holdout_test",
+      "pdb_id": "3BWM",
+      "target_label": "COMT",
+      "target_uniprot_id": "P21964",
+      "primary_category": "cat4_cofactor",
+      "secondary_categories": [],
+      "difficulty": "high",
+      "description": "Human COMT with SAM cofactor + catalytic Mg2+ (both retained in receptor) and smaller inhibitor DNC (14 heavy atoms)."
+    },
+    {
+      "case_id": "test_12_5MO4",
+      "split": "holdout_test",
+      "pdb_id": "5MO4",
+      "target_label": "ABL1",
+      "target_uniprot_id": "P00519",
+      "primary_category": "cat5_multi_ligand",
+      "secondary_categories": [],
+      "difficulty": "high",
+      "description": "Human ABL1 (T334I/D382N) co-bound to orthosteric nilotinib (NIL) and allosteric myristate-pocket asciminib (AY7)."
+    },
+    {
+      "case_id": "test_13_5D41",
+      "split": "holdout_test",
+      "pdb_id": "5D41",
+      "target_label": "EGFR",
+      "target_uniprot_id": "P00533",
+      "primary_category": "cat5_multi_ligand",
+      "secondary_categories": ["cat4_cofactor", "cat3_pseudo_apo_mutant"],
+      "difficulty": "high",
+      "description": "Human EGFR T790M/V948R with orthosteric AMP-PNP (ANP) + Mg2+ and mutant-selective allosteric inhibitor EAI001 (57N)."
+    },
+    {
+      "case_id": "test_14_3EML",
+      "split": "holdout_test",
+      "pdb_id": "3EML",
+      "target_label": "ADORA2A",
+      "target_uniprot_id": "P29274",
+      "primary_category": "cat6_covalent_fusion",
+      "secondary_categories": [],
+      "difficulty": "medium",
+      "description": "Human A2A adenosine receptor T4-lysozyme chimeric fusion with orthosteric ZM241385 (ZMA) and multiple STE lipids."
+    },
+    {
+      "case_id": "test_15_4G5J",
+      "split": "holdout_test",
+      "pdb_id": "4G5J",
+      "target_label": "EGFR",
+      "target_uniprot_id": "P00533",
+      "primary_category": "cat6_covalent_fusion",
+      "secondary_categories": ["cat5_multi_ligand"],
+      "difficulty": "high",
+      "description": "Human EGFR with covalent active-site afatinib (0WN linked to Cys797) plus two peripheral non-covalent 0WM copies."
+    },
+    {
+      "case_id": "test_16_6OIM",
+      "split": "holdout_test",
+      "pdb_id": "6OIM",
+      "target_label": "KRAS",
+      "target_uniprot_id": "P01116",
+      "primary_category": "cat6_covalent_fusion",
+      "secondary_categories": ["cat4_cofactor", "cat3_pseudo_apo_mutant"],
+      "difficulty": "high",
+      "description": "Human KRAS G12C with essential GDP cofactor + Mg2+ and covalent Switch-II pocket inhibitor sotorasib/AMG 510 (MOV, linked to Cys12)."
+    }
+  ]
+}

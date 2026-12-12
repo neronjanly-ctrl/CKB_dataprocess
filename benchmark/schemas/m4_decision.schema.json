@@ -1,0 +1,282 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ckb-dataprocess.local/schemas/m4_decision.v1.0.json",
+  "title": "CKB M4 Structure Curation Decision Contract (v1.0)",
+  "description": "Unified contract shared by deterministic M4 rules, LLM Mode A/B/A-Native outputs, and future CKB_WebPlatform 3D human review overrides.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "case_id",
+    "pdb_id",
+    "target_uniprot_id",
+    "decision_source",
+    "decision_status",
+    "site_evidence_tier",
+    "structure_state",
+    "assembly_id",
+    "receptor_chain_files",
+    "excluded_chain_files",
+    "retain_in_receptor_components",
+    "ligand_component_file",
+    "pocket_evidence_files",
+    "scientific_warnings",
+    "evidence_refs",
+    "uncertainties",
+    "needs_human_review",
+    "rationale_summary"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pdb_id": {
+      "type": "string",
+      "pattern": "^[0-9][A-Za-z0-9]{3}$"
+    },
+    "target_uniprot_id": {
+      "type": ["string", "null"]
+    },
+    "decision_source": {
+      "type": "string",
+      "enum": [
+        "RULE",
+        "LLM_MODE_A",
+        "LLM_MODE_B",
+        "LLM_MODE_A_NATIVE",
+        "HUMAN_OVERRIDE"
+      ]
+    },
+    "decision_status": {
+      "type": "string",
+      "enum": ["ACCEPT", "NEEDS_REVIEW", "REJECT"]
+    },
+    "site_evidence_tier": {
+      "type": "string",
+      "enum": [
+        "TIER1_COCRYSTAL_DRUG_LIGAND",
+        "TIER2_PEPTIDE_OR_PROBE_ANCHORED",
+        "TIER3_COVALENT_COMPLEX",
+        "TIER4_TRUE_APO_BLIND_CAVITY",
+        "TIER5_AMBIGUOUS_NEEDS_REVIEW"
+      ]
+    },
+    "structure_state": {
+      "type": "string",
+      "enum": [
+        "HOLO",
+        "APO",
+        "PSEUDO_APO_PEPTIDE_OR_PROBE",
+        "COVALENT",
+        "ACTIVE_SITE_MUTANT"
+      ]
+    },
+    "assembly_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "receptor_chain_files": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9]+_AminoAcids\\.pdb$"
+      },
+      "uniqueItems": true
+    },
+    "excluded_chain_files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["filename", "role", "reason"],
+        "properties": {
+          "filename": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9]+_AminoAcids\\.pdb$"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "ANTIGEN_OR_SUBSTRATE_PEPTIDE",
+              "ASYMMETRIC_UNIT_DUPLICATE",
+              "FUSION_OR_ANTIBODY_PARTNER",
+              "NON_TARGET_CHAIN",
+              "OTHER"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "retain_in_receptor_components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["filename", "component_id", "role", "reason"],
+        "properties": {
+          "filename": {
+            "type": "string",
+            "minLength": 5
+          },
+          "component_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 5
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "ORGANIC_COFACTOR",
+              "CATALYTIC_METAL",
+              "STRUCTURAL_METAL",
+              "ESSENTIAL_PROSTHETIC_GROUP"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "ligand_component_file": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["filename", "component_id", "binding_site_type", "is_covalent", "reason"],
+      "properties": {
+        "filename": {
+          "type": "string",
+          "minLength": 5
+        },
+        "component_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 5
+        },
+        "binding_site_type": {
+          "type": "string",
+          "enum": [
+            "ORTHOSTERIC",
+            "ALLOSTERIC",
+            "COVALENT_ORTHOSTERIC",
+            "COVALENT_ALLOSTERIC",
+            "UNKNOWN"
+          ]
+        },
+        "is_covalent": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "pocket_evidence_files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["filename", "evidence_type", "reason"],
+        "properties": {
+          "filename": {
+            "type": "string",
+            "minLength": 5
+          },
+          "evidence_type": {
+            "type": "string",
+            "enum": [
+              "ANTIGEN_OR_SUBSTRATE_PEPTIDE",
+              "ACTIVE_SITE_PROBE_ION",
+              "ALLOSTERIC_MODULATOR",
+              "COVALENT_ADDUCT_REFERENCE"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "scientific_warnings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "detail"],
+        "properties": {
+          "code": {
+            "type": "string",
+            "enum": [
+              "ACTIVE_SITE_MUTANT",
+              "COVALENT_LIGAND",
+              "ALLELE_SPECIFIC",
+              "HETEROMULTIMER_INTERFACE_POCKET",
+              "COFACTOR_DEPENDENT_POCKET",
+              "MULTI_LIGAND_COMPETITION",
+              "FUSION_TAG_STRIPPED",
+              "NO_FULLTEXT_ABSTRACT_ONLY",
+              "LOW_CONFIDENCE_REVIEW"
+            ]
+          },
+          "detail": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_type", "ref_id", "quote_or_fact"],
+        "properties": {
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "PRIMARY_LITERATURE_PMID",
+              "RCSB_METADATA",
+              "PDBE_SIFTS",
+              "CCD",
+              "GEMMI_STRUCTURE",
+              "WEB_SEARCH"
+            ]
+          },
+          "ref_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quote_or_fact": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "uncertainties": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "needs_human_review": {
+      "type": "boolean"
+    },
+    "rationale_summary": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

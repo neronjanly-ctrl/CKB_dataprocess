@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ckb-dataprocess"
+version = "1.0.0"
+description = "CKB-MAS End-to-End Automated Scientific Workload Pipeline (M1-M8 -> gcp_workloads)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "gemmi>=0.6.5",
+]
+
+[project.scripts]
+ckb-dataprocess = "pipeline:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["common*", "M1*", "M2*", "M3*", "M4*", "M5*", "M6*", "M7*", "M8*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["M6/scripts/incompleteSideChains.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]

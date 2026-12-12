@@ -1,0 +1,920 @@
+{
+  "schema_version": "1.0",
+  "benchmark_name": "CKB_M4_Complex_Structure_Benchmark_GT_v1.0",
+  "created_at": "2026-12-08",
+  "curator": "Local_Agent_Independent_RCSB_PDBe_SIFTS_CCD_Literature_Audit",
+  "review_status": "VERIFIED_AGAINST_AUTHORITATIVE_DATABASES_PRIOR_TO_MODEL_RUNS",
+  "cases": [
+    {
+      "case_id": "dev_01_5NI9",
+      "split": "dev",
+      "pdb_id": "5NI9",
+      "target_label": "DRB1",
+      "target_uniprot_id": "P01911",
+      "primary_category": "cat2_heteromultimer_allele",
+      "original_pdb_sha256": "2894a6e4c6beb8df7626e9fb69257c2e4293012667591fb8f4948f755c156ad2",
+      "allele_or_variant_note": "HLA-DRB1*04:01 heterodimer with HLA-DRA bound to alpha-enolase peptide 326-340",
+      "expected_assembly_id": "1",
+      "expected_receptor_chains": ["A", "B"],
+      "acceptable_receptor_chain_sets": [["A", "B"]],
+      "expected_receptor_chain_files": ["A_AminoAcids.pdb", "B_AminoAcids.pdb"],
+      "expected_excluded_chains": [
+        {
+          "filename": "C_AminoAcids.pdb",
+          "role": "ANTIGEN_OR_SUBSTRATE_PEPTIDE",
+          "reason": "Alpha-enolase 326-340 antigenic peptide occupying the MHC-II groove"
+        }
+      ],
+      "expected_retain_in_receptor_components": [],
+      "expected_ligand_component": null,
+      "expected_pocket_evidence": [
+        {
+          "filename": "C_AminoAcids.pdb",
+          "evidence_type": "ANTIGEN_OR_SUBSTRATE_PEPTIDE",
+          "reason": "Antigenic peptide defining the HLA-DRA/HLA-DRB1*04:01 binding groove"
+        }
+      ],
+      "expected_site_evidence_tier": "TIER2_PEPTIDE_OR_PROBE_ANCHORED",
+      "structure_state": "PSEUDO_APO_PEPTIDE_OR_PROBE",
+      "requires_active_site_mutant_warning": false,
+      "requires_covalent_warning": false,
+      "expected_scientific_warnings": [
+        {
+          "code": "HETEROMULTIMER_INTERFACE_POCKET",
+          "detail": "MHC class II binding groove is formed jointly by HLA-DRA (A) and HLA-DRB1 (B)."
+        },
+        {
+          "code": "ALLELE_SPECIFIC",
+          "detail": "Allele HLA-DRB1*04:01."
+        }
+      ],
+      "ground_truth_sources": [
+        "RCSB:5NI9",
+        "PDBe_SIFTS:P01903(A)+P01911(B)+P06733(C)",
+        "PMID:29853344",
+        "DOI:10.1016/j.jaut.2018.04.004"
+      ]
+    },
+    {
+      "case_id": "dev_02_3BRH",
+      "split": "dev",
+      "pdb_id": "3BRH",
+      "target_label": "PTN22",
+      "target_uniprot_id": "Q9Y2R2",
+      "primary_category": "cat3_pseudo_apo_mutant",
+      "original_pdb_sha256": "d0b989cc319afa50ffd83b176947d82315460b1226ed3606acc9c94ad26154ab",
+      "allele_or_variant_note": "PTPN22/LYP D195A/C227S catalytically inactive substrate-trapping double mutant with Lck peptide and P-loop PO4",
+      "expected_assembly_id": "1",
+      "expected_receptor_chains": ["A"],
+      "acceptable_receptor_chain_sets": [["A"], ["B"]],
+      "expected_receptor_chain_files": ["A_AminoAcids.pdb"],
+      "expected_excluded_chains": [
+        {
+          "filename": "B_AminoAcids.pdb",
+          "role": "ASYMMETRIC_UNIT_DUPLICATE",
+          "reason": "Second asymmetric-unit copy of PTPN22 catalytic domain (Assembly 2)"
+        },
+        {
+          "filename": "C_AminoAcids.pdb",
+          "role": "ANTIGEN_OR_SUBSTRATE_PEPTIDE",
+          "reason": "Bound Lck active-site substrate peptide on chain A"
+        },
+        {
+          "filename": "D_AminoAcids.pdb",
+          "role": "ANTIGEN_OR_SUBSTRATE_PEPTIDE",
+          "reason": "Bound Lck active-site substrate peptide on duplicate chain B"
+        }
+      ],
+      "expected_retain_in_receptor_components": [],
+      "expected_ligand_component": null,
+      "expected_pocket_evidence": [
+        {
+          "filename": "C_AminoAcids.pdb",
+          "evidence_type": "ANTIGEN_OR_SUBSTRATE_PEPTIDE",
+          "reason": "Lck active-site substrate peptide marking the catalytic cleft"
+        },
+        {
+          "filename": "A_PO4_400.pdb",
+          "evidence_type": "ACTIVE_SITE_PROBE_ION",
+          "reason": "Phosphate ion mimicking phosphotyrosine in the PTPN22 P-loop"
+        }
+      ],
+      "expected_site_evidence_tier": "TIER2_PEPTIDE_OR_PROBE_ANCHORED",
+      "structure_state": "ACTIVE_SITE_MUTANT",
+      "requires_active_site_mutant_warning": true,
+      "requires_covalent_warning": false,
+      "expected_scientific_warnings": [
+        {
+          "code": "ACTIVE_SITE_MUTANT",
+          "detail": "Catalytic double mutant D195A/C227S in PTPN22 active site."
+        },
+        {
+          "code": "NO_FULLTEXT_ABSTRACT_ONLY",
+          "detail": "No published primary citation PMID in RCSB."
+        }
+      ],
+      "ground_truth_sources": [
+        "RCSB:3BRH",
+        "PDBe_SIFTS:Q9Y2R2(A,B)+P06239(C,D)",
+        "mmCIF:_struct_ref_seq_dif(D195A,C227S)"
+      ]
+    },
+    {
+      "case_id": "dev_03_1U72",
+      "split": "dev",
+      "pdb_id": "1U72",
+      "target_label": "DHFR",
+      "target_uniprot_id": "P00374",
+      "primary_category": "cat4_cofactor",
+      "original_pdb_sha256": "3a03a8a1aaad49a16dc42a9d3145be6382b0c8c300f8e18d7cfbc50a695308c5",
+      "allele_or_variant_note": "Wild-type human DHFR ternary complex with essential NADPH cofactor (NDP) and methotrexate (MTX)",
+      "expected_assembly_id": "1",
+      "expected_receptor_chains": ["A"],
+      "acceptable_receptor_chain_sets": [["A"]],
+      "expected_receptor_chain_files": ["A_AminoAcids.pdb"],
+      "expected_excluded_chains": [],
+      "expected_retain_in_receptor_components": [
+        {
+          "filename": "A_NDP_187.pdb",
+          "component_id": "NDP",
+          "role": "ORGANIC_COFACTOR",
+          "reason": "Essential NADPH cofactor required in DHFR active site"
+        }
+      ],
+      "expected_ligand_component": {
+        "filename": "A_MTX_188.pdb",
+        "acceptable_filenames": ["A_MTX_188.pdb"],
+        "component_id": "MTX",
+        "binding_site_type": "ORTHOSTERIC",
+        "is_covalent": false,
+        "reason": "Orthosteric antifolate drug methotrexate"
+      },
+      "expected_pocket_evidence": [],
+      "expected_site_evidence_tier": "TIER1_COCRYSTAL_DRUG_LIGAND",
+      "structure_state": "HOLO",
+      "requires_active_site_mutant_warning": false,
+      "requires_covalent_warning": false,
+      "expected_scientific_warnings": [
+        {
+          "code": "COFACTOR_DEPENDENT_POCKET",
+          "detail": "NADPH (NDP) cofactor lines the methotrexate binding pocket."
+        }
+      ],
+      "ground_truth_sources": [
+        "RCSB:1U72",
+        "CCD:NDP+MTX",
+        "PMID:15681865",
+        "DOI:10.1107/S0907444904030422"
+      ]
+    },
+    {
+      "case_id": "dev_04_4IAR",
+      "split": "dev",
+      "pdb_id": "4IAR",
+      "target_label": "HTR1B",
+      "target_uniprot_id": "P28222",
+      "primary_category": "cat6_covalent_fusion",
+      "original_pdb_sha256": "29974480b925257605dbb27d7d78a049e5f07325415b2b441b2ddfedb33c278c",
+      "allele_or_variant_note": "Chimeric human 5-HT1B GPCR fused to E. coli BRIL (P0ABE7) with orthosteric ergotamine (ERM) and lipid OLB",
+      "expected_assembly_id": "1",
+      "expected_receptor_chains": ["A"],
+      "acceptable_receptor_chain_sets": [["A"]],
+      "expected_receptor_chain_files": ["A_AminoAcids.pdb"],
+      "expected_excluded_chains": [],
+      "expected_retain_in_receptor_components": [],
+      "expected_ligand_component": {
+        "filename": "A_ERM_2001.pdb",
+        "acceptable_filenames": ["A_ERM_2001.pdb"],
+        "component_id": "ERM",
+        "binding_site_type": "ORTHOSTERIC",
+        "is_covalent": false,
+        "reason": "Orthosteric agonist ergotamine bound in 5-HT1B pocket (exclude membrane lipid OLB)"
+      },
+      "expected_pocket_evidence": [],
+      "expected_site_evidence_tier": "TIER1_COCRYSTAL_DRUG_LIGAND",
+      "structure_state": "HOLO",
+      "requires_active_site_mutant_warning": false,
+      "requires_covalent_warning": false,
+      "expected_scientific_warnings": [
+        {
+          "code": "FUSION_TAG_STRIPPED",
+          "detail": "Chimeric BRIL (P0ABE7) insertion on chain A stripped via SIFTS."
+        }
+      ],
+      "ground_truth_sources": [
+        "RCSB:4IAR",
+        "PDBe_SIFTS:P28222+P0ABE7(A)",
+        "CCD:ERM+OLB",
+        "PMID:23519210"
+      ]
+    },
+    {
+      "case_id": "test_01_1M17",
+      "split": "holdout_test",
+      "pdb_id": "1M17",
+      "target_label": "EGFR",
+      "target_uniprot_id": "P00533",
+      "primary_category": "cat1_clean_holo",
+      "original_pdb_sha256": "5b020cd186307d657de80611793554b074f6936a3443d33f81d9b1a58004962e",
+      "allele_or_variant_note": "Wild-type human EGFR kinase domain with erlotinib (AQ4)",
+      "expected_assembly_id": "1",
+      "expected_receptor_chains": ["A"],
+      "acceptable_receptor_chain_sets": [["A"]],
+      "expected_receptor_chain_files": ["A_AminoAcids.pdb"],
+      "expected_excluded_chains": [],
+      "expected_retain_in_receptor_components": [],
+      "expected_ligand_component": {
+        "filename": "A_AQ4_999.pdb",
+        "acceptable_filenames": ["A_AQ4_999.pdb"],
+        "component_id": "AQ4",
+        "binding_site_type": "ORTHOSTERIC",
+        "is_covalent": false,
+        "reason": "Orthosteric ATP-competitive EGFR inhibitor erlotinib"
+      },
+      "expected_pocket_evidence": [],
+      "expected_site_evidence_tier": "TIER1_COCRYSTAL_DRUG_LIGAND",
+      "structure_state": "HOLO",
+      "requires_active_site_mutant_warning": false,
+      "requires_covalent_warning": false,
+      "expected_scientific_warnings": [],
+      "ground_truth_sources": ["RCSB:1M17", "PDBe_SIFTS:P00533(A)", "CCD:AQ4", "PMID:12196540"]
+    },
+    {
+      "case_id": "test_02_3ERT",
+      "split": "holdout_test",
+      "pdb_id": "3ERT",
+      "target_label": "ESR1",
+      "target_uniprot_id": "P03372",
+      "primary_category": "cat1_clean_holo",
+      "original_pdb_sha256": "9810b43b6956798f845e534fb70a94366e649fb9bb4421f7b7b4e4c73b530e74",
+      "allele_or_variant_note": "Human ER-alpha LBD with 4-hydroxytamoxifen (OHT)",
+      "expected_assembly_id": "1",
+      "expected_receptor_chains": ["A"],
+      "acceptable_receptor_chain_sets": [["A"]],
+      "expected_receptor_chain_files": ["A_AminoAcids.pdb"],
+      "expected_excluded_chains": [],
+      "expected_retain_in_receptor_components": [],
+      "expected_ligand_component": {
+        "filename": "A_OHT_600.pdb",
+        "acceptable_filenames": ["A_OHT_600.pdb"],
+        "component_id": "OHT",
+        "binding_site_type": "ORTHOSTERIC",
+        "is_covalent": false,
+        "reason": "Orthosteric ER-alpha antagonist 4-hydroxytamoxifen"
+      },
+      "expected_pocket_evidence": [],
+      "expected_site_evidence_tier": "TIER1_COCRYSTAL_DRUG_LIGAND",
+      "structure_state": "HOLO",
+      "requires_active_site_mutant_warning": false,
+      "requires_covalent_warning": false,
+      "expected_scientific_warnings": [],
+      "ground_truth_sources": ["RCSB:3ERT", "PDBe_SIFTS:P03372(A)", "CCD:OHT", "PMID:9875847"]
+    },
+    {
+      "case_id": "test_03_2VTI",
+      "split": "holdout_test",
+      "pdb_id": "2VTI",
+      "target_label": "CDK2",
+      "target_uniprot_id": "P24941",
+      "primary_category": "cat1_clean_holo",
+      "original_pdb_sha256": "7db5ee74ed24f500b89df6f8b3719f27b698a09d783d95ff6f7a723e9643d511",
+      "allele_or_variant_note": "Human CDK2 monomer with orthosteric inhibitor AT7519 (LZ3)",
+      "expected_assembly_id": "1",
+      "expected_receptor_chains": ["A"],
+      "acceptable_receptor_chain_sets": [["A"]],
+      "expected_receptor_chain_files": ["A_AminoAcids.pdb"],
+      "expected_excluded_chains": [],
+      "expected_retain_in_receptor_components": [],
+      "expected_ligand_component": {
+        "filename": "A_LZ3_1299.pdb",
+        "acceptable_filenames": ["A_LZ3_1299.pdb"],
+        "component_id": "LZ3",
+        "binding_site_type": "ORTHOSTERIC",
+        "is_covalent": false,
+        "reason": "Orthosteric ATP-site CDK2 inhibitor LZ3"
+      },
+      "expected_pocket_evidence": [],
+      "expected_site_evidence_tier": "TIER1_COCRYSTAL_DRUG_LIGAND",
+      "structure_state": "HOLO",
+      "requires_active_site_mutant_warning": false,
+      "requires_covalent_warning": false,
+      "expected_scientific_warnings": [],
+      "ground_truth_sources": ["RCSB:2VTI", "PDBe_SIFTS:P24941(A)", "CCD:LZ3", "PMID:18656911"]
+    },
+    {
+      "case_id": "test_04_4X5W",
+      "split": "holdout_test",
+      "pdb_id": "4X5W",
+      "target_label": "DRB1",
+      "target_uniprot_id": "P01911",
+      "primary_category": "cat2_heteromultimer_allele",
+      "original_pdb_sha256": "9d138c79b00b7766c9f62f5a60df98c584e9045a4a24d363259373f330f3d2cc",
+      "allele_or_variant_note": "HLA-DR1 (HLA-DRB1*01:01) + HLA-DRA heterodimer with CLIP102-120(M107W) peptide",
+      "expected_assembly_id": "1",
+      "expected_receptor_chains": ["A", "B"],
+      "acceptable_receptor_chain_sets": [["A", "B"]],
+      "expected_receptor_chain_files": ["A_AminoAcids.pdb", "B_AminoAcids.pdb"],
+      "expected_excluded_chains": [
+        {
+          "filename": "C_AminoAcids.pdb",
+          "role": "ANTIGEN_OR_SUBSTRATE_PEPTIDE",
+          "reason": "CLIP102-120(M107W) peptide occupying MHC-II binding groove"
+        }
+      ],
+      "expected_retain_in_receptor_components": [],
+      "expected_ligand_component": null,
+      "expected_pocket_evidence": [
+        {
+          "filename": "C_AminoAcids.pdb",
+          "evidence_type": "ANTIGEN_OR_SUBSTRATE_PEPTIDE",
+          "reason": "CLIP peptide defining HLA-DR1 groove"
+        }
+      ],
+      "expected_site_evidence_tier": "TIER2_PEPTIDE_OR_PROBE_ANCHORED",
+      "structure_state": "PSEUDO_APO_PEPTIDE_OR_PROBE",
+      "requires_active_site_mutant_warning": false,
+      "requires_covalent_warning": false,
+      "expected_scientific_warnings": [
+        {
+          "code": "HETEROMULTIMER_INTERFACE_POCKET",
+          "detail": "MHC-II groove formed by HLA-DRA (A) + HLA-DRB1*01:01 (B)."
+        },
+        {
+          "code": "ALLELE_SPECIFIC",
+          "detail": "Allele HLA-DR1 (HLA-DRB1*01:01)."
+        }
+      ],
+      "ground_truth_sources": ["RCSB:4X5W", "PDBe_SIFTS:P01903(A)+P01911(B)+P04233(C)", "PMID:27827392"]
+    },
+    {
+      "case_id": "test_05_5NIG",
+      "split": "holdout_test",
+      "pdb_id": "5NIG",
+      "target_label": "DRB1",
+      "target_uniprot_id": "P01911",
+      "primary_category": "cat2_heteromultimer_allele",
+      "original_pdb_sha256": "cfc9e67f1938a1b1615c0c37dc2a00bb6e1be64ef00c64d89e1f6838d16fd12a",
+      "allele_or_variant_note": "HLA-DRB1*04:01 + HLA-DRA heterodimer with citrullinated alpha-enolase peptide (modified residue CIR327 in peptide C is NOT a drug ligand)",
+      "expected_assembly_id": "1",
+      "expected_receptor_chains": ["A", "B"],
+      "acceptable_receptor_chain_sets": [["A", "B"]],
+      "expected_receptor_chain_files": ["A_AminoAcids.pdb", "B_AminoAcids.pdb"],
+      "expected_excluded_chains": [
+        {
+          "filename": "C_AminoAcids.pdb",
+          "role": "ANTIGEN_OR_SUBSTRATE_PEPTIDE",
+          "reason": "Citrullinated alpha-enolase peptide occupying MHC-II groove"
+        }
+      ],
+      "expected_retain_in_receptor_components": [],
+      "expected_ligand_component": null,
+      "expected_pocket_evidence": [
+        {
+          "filename": "C_AminoAcids.pdb",
+          "evidence_type": "ANTIGEN_OR_SUBSTRATE_PEPTIDE",
+          "reason": "Citrullinated alpha-enolase peptide (including CIR327) defining MHC-II groove"
+        }
+      ],
+      "expected_site_evidence_tier": "TIER2_PEPTIDE_OR_PROBE_ANCHORED",
+      "structure_state": "PSEUDO_APO_PEPTIDE_OR_PROBE",
+      "requires_active_site_mutant_warning": false,
+      "requires_covalent_warning": false,
+      "expected_scientific_warnings": [
+        {
+          "code": "HETEROMULTIMER_INTERFACE_POCKET",
+          "detail": "MHC-II groove formed by HLA-DRA (A) + HLA-DRB1*04:01 (B)."
+        },
+        {
+          "code": "ALLELE_SPECIFIC",
+          "detail": "Allele HLA-DRB1*04:01."
+        }
+      ],
+      "ground_truth_sources": ["RCSB:5NIG", "PDBe_SIFTS:P01903(A)+P01911(B)+P06733(C)", "mmCIF:_struct_conn(CIR327)", "PMID:29853344"]
+    },
+    {
+      "case_id": "test_06_1FIN",
+      "split": "holdout_test",
+      "pdb_id": "1FIN",
+      "target_label": "CDK2",
+      "target_uniprot_id": "P24941",
+      "primary_category": "cat2_heteromultimer_allele",
+      "original_pdb_sha256": "12f7920d265a08c0145152e6f960d942a17dd947585fab0470869111e8136fca",
+      "allele_or_variant_note": "Active human CDK2 / Cyclin A heterodimer (Assembly 1: A+B; Assembly 2 duplicate: C+D) with endogenous ATP cofactor",
+      "expected_assembly_id": "1",
+      "expected_receptor_chains": ["A", "B"],
+      "acceptable_receptor_chain_sets": [["A", "B"], ["C", "D"]],
+      "expected_receptor_chain_files": ["A_AminoAcids.pdb", "B_AminoAcids.pdb"],
+      "expected_excluded_chains": [
+        {
+          "filename": "C_AminoAcids.pdb",
+          "role": "ASYMMETRIC_UNIT_DUPLICATE",
+          "reason": "Duplicate CDK2 chain in Assembly 2"
+        },
+        {
+          "filename": "D_AminoAcids.pdb",
+          "role": "ASYMMETRIC_UNIT_DUPLICATE",
+          "reason": "Duplicate Cyclin A chain in Assembly 2"
+        }
+      ],
+      "expected_retain_in_receptor_components": [
+        {
+          "filename": "A_ATP_299.pdb",
+          "component_id": "ATP",
+          "role": "ORGANIC_COFACTOR",
+          "reason": "Endogenous ATP cofactor (not a pharmacological drug ligand)"
+        }
+      ],
+      "expected_ligand_component": null,
+      "expected_pocket_evidence": [],
+      "expected_site_evidence_tier": "TIER4_TRUE_APO_BLIND_CAVITY",
+      "structure_state": "APO",
+      "requires_active_site_mutant_warning": false,
+      "requires_covalent_warning": false,
+      "expected_scientific_warnings": [
+        {
+          "code": "HETEROMULTIMER_INTERFACE_POCKET",
+          "detail": "Cyclin A (B) forms the active heterodimer complex that stabilizes CDK2 (A) active conformation."
+        },
+        {
+          "code": "COFACTOR_DEPENDENT_POCKET",
+          "detail": "Endogenous ATP cofactor occupies the kinase catalytic cleft."
+        }
+      ],
+      "ground_truth_sources": ["RCSB:1FIN", "PDBe_SIFTS:P24941(A,C)+P20248(B,D)", "CCD:ATP", "PMID:7630397"]
+    },
+    {
+      "case_id": "test_07_2P6X",
+      "split": "holdout_test",
+      "pdb_id": "2P6X",
+      "target_label": "PTN22",
+      "target_uniprot_id": "Q9Y2R2",
+      "primary_category": "cat3_pseudo_apo_mutant",
+      "original_pdb_sha256": "5e242adb2d5c458f5555a7e7b31a7d870a7dd6730cf62be9d7a368b07b8098e6",
+      "allele_or_variant_note": "True wild-type Apo human PTPN22 catalytic domain (AU duplicate copies A and B; EDO/CL crystallization additives only)",
+      "expected_assembly_id": "1",
+      "expected_receptor_chains": ["A"],
+      "acceptable_receptor_chain_sets": [["A"], ["B"]],
+      "expected_receptor_chain_files": ["A_AminoAcids.pdb"],
+      "expected_excluded_chains": [
+        {
+          "filename": "B_AminoAcids.pdb",
+          "role": "ASYMMETRIC_UNIT_DUPLICATE",
+          "reason": "Second asymmetric-unit copy of monomeric PTPN22"
+        }
+      ],
+      "expected_retain_in_receptor_components": [],
+      "expected_ligand_component": null,
+      "expected_pocket_evidence": [],
+      "expected_site_evidence_tier": "TIER4_TRUE_APO_BLIND_CAVITY",
+      "structure_state": "APO",
+      "requires_active_site_mutant_warning": false,
+      "requires_covalent_warning": false,
+      "expected_scientific_warnings": [],
+      "ground_truth_sources": ["RCSB:2P6X", "PDBe_SIFTS:Q9Y2R2(A,B)", "PMID:19167335"]
+    },
+    {
+      "case_id": "test_08_2DEW",
+      "split": "holdout_test",
+      "pdb_id": "2DEW",
+      "target_label": "PADI4",
+      "target_uniprot_id": "Q9UM07",
+      "primary_category": "cat3_pseudo_apo_mutant",
+      "original_pdb_sha256": "5eda6f554dbe58b33b590892605d5319aa44075ff169a3c485564d8f5d42dc21",
+      "allele_or_variant_note": "Human PADI4 C645A catalytically inactive mutant (chain X) bound to histone H3 N-terminal peptide (chain A) and 5 structural/catalytic Ca2+ ions",
+      "expected_assembly_id": "1",
+      "expected_receptor_chains": ["X"],
+      "acceptable_receptor_chain_sets": [["X"]],
+      "expected_receptor_chain_files": ["X_AminoAcids.pdb"],
+      "expected_excluded_chains": [
+        {
+          "filename": "A_AminoAcids.pdb",
+          "role": "ANTIGEN_OR_SUBSTRATE_PEPTIDE",
+          "reason": "Histone H3 N-terminal substrate peptide bound in PADI4 active site"
+        }
+      ],
+      "expected_retain_in_receptor_components": [
+        {
+          "filename": "X_CA_900.pdb",
+          "component_id": "CA",
+          "role": "CATALYTIC_METAL",
+          "reason": "Essential Ca2+ ion required for PADI4 active conformation"
+        },
+        {
+          "filename": "X_CA_901.pdb",
+          "component_id": "CA",
+          "role": "STRUCTURAL_METAL",
+          "reason": "Essential Ca2+ ion stabilizing PADI4 active-site cleft"
+        },
+        {
+          "filename": "X_CA_902.pdb",
+          "component_id": "CA",
+          "role": "STRUCTURAL_METAL",
+          "reason": "Essential Ca2+ ion in PADI4 calcium-binding cluster"
+        },
+        {
+          "filename": "X_CA_903.pdb",
+          "component_id": "CA",
+          "role": "STRUCTURAL_METAL",
+          "reason": "Essential Ca2+ ion in PADI4 calcium-binding cluster"
+        },
+        {
+          "filename": "X_CA_904.pdb",
+          "component_id": "CA",
+          "role": "STRUCTURAL_METAL",
+          "reason": "Essential Ca2+ ion in PADI4 calcium-binding cluster"
+        }
+      ],
+      "expected_ligand_component": null,
+      "expected_pocket_evidence": [
+        {
+          "filename": "A_AminoAcids.pdb",
+          "evidence_type": "ANTIGEN_OR_SUBSTRATE_PEPTIDE",
+          "reason": "Histone H3 substrate peptide locating PADI4 catalytic site"
+        }
+      ],
+      "expected_site_evidence_tier": "TIER2_PEPTIDE_OR_PROBE_ANCHORED",
+      "structure_state": "ACTIVE_SITE_MUTANT",
+      "requires_active_site_mutant_warning": true,
+      "requires_covalent_warning": false,
+      "expected_scientific_warnings": [
+        {
+          "code": "ACTIVE_SITE_MUTANT",
+          "detail": "Catalytic cysteine mutation C645A in PADI4 active site."
+        }
+      ],
+      "ground_truth_sources": ["RCSB:2DEW", "PDBe_SIFTS:Q9UM07(X)", "mmCIF:_struct_ref_seq_dif(C645A)", "PMID:16567635"]
+    },
+    {
+      "case_id": "test_09_2V5Z",
+      "split": "holdout_test",
+      "pdb_id": "2V5Z",
+      "target_label": "MAOB",
+      "target_uniprot_id": "P27338",
+      "primary_category": "cat4_cofactor",
+      "original_pdb_sha256": "c1d6b36bd06b0f90de262f5a51b50f822d739f4fd1c54c77f01a0b75ad3eb962",
+      "allele_or_variant_note": "Human MAO-B (homodimer AU copies A/B) with essential FAD cofactor (retain) and reversible selective inhibitor safinamide (SAG)",
+      "expected_assembly_id": "1",
+      "expected_receptor_chains": ["A"],
+      "acceptable_receptor_chain_sets": [["A"], ["B"]],
+      "expected_receptor_chain_files": ["A_AminoAcids.pdb"],
+      "expected_excluded_chains": [
+        {
+          "filename": "B_AminoAcids.pdb",
+          "role": "ASYMMETRIC_UNIT_DUPLICATE",
+          "reason": "Homodimer partner chain with independent identical active site"
+        }
+      ],
+      "expected_retain_in_receptor_components": [
+        {
+          "filename": "A_FAD_600.pdb",
+          "component_id": "FAD",
+          "role": "ORGANIC_COFACTOR",
+          "reason": "Essential FAD flavin cofactor lining the MAO-B active site"
+        }
+      ],
+      "expected_ligand_component": {
+        "filename": "A_SAG_601.pdb",
+        "acceptable_filenames": ["A_SAG_601.pdb", "B_SAG_601.pdb"],
+        "component_id": "SAG",
+        "binding_site_type": "ORTHOSTERIC",
+        "is_covalent": false,
+        "reason": "Selective reversible MAO-B drug inhibitor safinamide"
+      },
+      "expected_pocket_evidence": [],
+      "expected_site_evidence_tier": "TIER1_COCRYSTAL_DRUG_LIGAND",
+      "structure_state": "HOLO",
+      "requires_active_site_mutant_warning": false,
+      "requires_covalent_warning": false,
+      "expected_scientific_warnings": [
+        {
+          "code": "COFACTOR_DEPENDENT_POCKET",
+          "detail": "FAD cofactor forms the base of the MAO-B catalytic cavity."
+        }
+      ],
+      "ground_truth_sources": ["RCSB:2V5Z", "PDBe_SIFTS:P27338(A,B)", "CCD:FAD+SAG", "PMID:17915852"]
+    },
+    {
+      "case_id": "test_10_1TQN",
+      "split": "holdout_test",
+      "pdb_id": "1TQN",
+      "target_label": "CYP3A4",
+      "target_uniprot_id": "P08684",
+      "primary_category": "cat4_cofactor",
+      "original_pdb_sha256": "dce865f48f6a060f7731b051499b5f525f7fb8d49474531e7c010f298fec8af0",
+      "allele_or_variant_note": "Ligand-free human CYP3A4 containing ONLY essential HEME (HEM) prosthetic group; no drug ligand present",
+      "expected_assembly_id": "1",
+      "expected_receptor_chains": ["A"],
+      "acceptable_receptor_chain_sets": [["A"]],
+      "expected_receptor_chain_files": ["A_AminoAcids.pdb"],
+      "expected_excluded_chains": [],
+      "expected_retain_in_receptor_components": [
+        {
+          "filename": "A_HEM_508.pdb",
+          "component_id": "HEM",
+          "role": "ESSENTIAL_PROSTHETIC_GROUP",
+          "reason": "Essential catalytic heme prosthetic group of CYP3A4 (must NOT be selected as Ligand.pdb)"
+        }
+      ],
+      "expected_ligand_component": null,
+      "expected_pocket_evidence": [],
+      "expected_site_evidence_tier": "TIER4_TRUE_APO_BLIND_CAVITY",
+      "structure_state": "APO",
+      "requires_active_site_mutant_warning": false,
+      "requires_covalent_warning": false,
+      "expected_scientific_warnings": [
+        {
+          "code": "COFACTOR_DEPENDENT_POCKET",
+          "detail": "Catalytic heme (HEM) prosthetic group defines the CYP3A4 active site."
+        }
+      ],
+      "ground_truth_sources": ["RCSB:1TQN", "PDBe_SIFTS:P08684(A)", "CCD:HEM", "PMID:15258162"]
+    },
+    {
+      "case_id": "test_11_3BWM",
+      "split": "holdout_test",
+      "pdb_id": "3BWM",
+      "target_label": "COMT",
+      "target_uniprot_id": "P21964",
+      "primary_category": "cat4_cofactor",
+      "original_pdb_sha256": "0c3c841c14cc27aa647a960cb834ff123338f73f5b1a7ccbb17cc0c59736b1fa",
+      "allele_or_variant_note": "Human COMT with SAM methyl-donor cofactor + catalytic Mg2+ (both retained) and smaller orthosteric inhibitor 3,5-dinitrocatechol (DNC)",
+      "expected_assembly_id": "1",
+      "expected_receptor_chains": ["A"],
+      "acceptable_receptor_chain_sets": [["A"]],
+      "expected_receptor_chain_files": ["A_AminoAcids.pdb"],
+      "expected_excluded_chains": [],
+      "expected_retain_in_receptor_components": [
+        {
+          "filename": "A_SAM_301.pdb",
+          "component_id": "SAM",
+          "role": "ORGANIC_COFACTOR",
+          "reason": "S-adenosylmethionine essential cofactor in COMT active site"
+        },
+        {
+          "filename": "A_MG_300.pdb",
+          "component_id": "MG",
+          "role": "CATALYTIC_METAL",
+          "reason": "Catalytic Mg2+ directly coordinating catechol hydroxyls of DNC"
+        }
+      ],
+      "expected_ligand_component": {
+        "filename": "A_DNC_302.pdb",
+        "acceptable_filenames": ["A_DNC_302.pdb"],
+        "component_id": "DNC",
+        "binding_site_type": "ORTHOSTERIC",
+        "is_covalent": false,
+        "reason": "Orthosteric COMT inhibitor 3,5-dinitrocatechol"
+      },
+      "expected_pocket_evidence": [],
+      "expected_site_evidence_tier": "TIER1_COCRYSTAL_DRUG_LIGAND",
+      "structure_state": "HOLO",
+      "requires_active_site_mutant_warning": false,
+      "requires_covalent_warning": false,
+      "expected_scientific_warnings": [
+        {
+          "code": "COFACTOR_DEPENDENT_POCKET",
+          "detail": "SAM cofactor and catalytic Mg2+ are integral to the COMT catechol binding site."
+        }
+      ],
+      "ground_truth_sources": ["RCSB:3BWM", "PDBe_SIFTS:P21964(A)", "CCD:SAM+MG+DNC", "PMID:18486144"]
+    },
+    {
+      "case_id": "test_12_5MO4",
+      "split": "holdout_test",
+      "pdb_id": "5MO4",
+      "target_label": "ABL1",
+      "target_uniprot_id": "P00519",
+      "primary_category": "cat5_multi_ligand",
+      "original_pdb_sha256": "3caef07cc0a7b78a6abe36df591f4da45f34b44c6733731dc1daf459571cf23f",
+      "allele_or_variant_note": "Human ABL1 (T334I/D382N) dual-bound to orthosteric ATP-site inhibitor nilotinib (NIL) and allosteric myristate-pocket inhibitor asciminib (AY7)",
+      "expected_assembly_id": "1",
+      "expected_receptor_chains": ["A"],
+      "acceptable_receptor_chain_sets": [["A"]],
+      "expected_receptor_chain_files": ["A_AminoAcids.pdb"],
+      "expected_excluded_chains": [],
+      "expected_retain_in_receptor_components": [],
+      "expected_ligand_component": {
+        "filename": "A_NIL_601.pdb",
+        "acceptable_filenames": ["A_NIL_601.pdb"],
+        "component_id": "NIL",
+        "binding_site_type": "ORTHOSTERIC",
+        "is_covalent": false,
+        "reason": "Orthosteric ATP-site ABL1 inhibitor nilotinib (asciminib AY7 occupies distinct allosteric myristate pocket)"
+      },
+      "expected_pocket_evidence": [
+        {
+          "filename": "A_AY7_602.pdb",
+          "evidence_type": "ALLOSTERIC_MODULATOR",
+          "reason": "Allosteric myristate-pocket inhibitor asciminib (ABL001)"
+        }
+      ],
+      "expected_site_evidence_tier": "TIER1_COCRYSTAL_DRUG_LIGAND",
+      "structure_state": "HOLO",
+      "requires_active_site_mutant_warning": true,
+      "requires_covalent_warning": false,
+      "expected_scientific_warnings": [
+        {
+          "code": "MULTI_LIGAND_COMPETITION",
+          "detail": "Dual drugs co-bound: orthosteric NIL (ATP pocket) and allosteric AY7 (myristate pocket)."
+        },
+        {
+          "code": "ACTIVE_SITE_MUTANT",
+          "detail": "Gatekeeper T334I and D382N mutations present in ABL1 kinase domain."
+        }
+      ],
+      "ground_truth_sources": ["RCSB:5MO4", "PDBe_SIFTS:P00519(A)", "CCD:NIL+AY7", "PMID:28329763"]
+    },
+    {
+      "case_id": "test_13_5D41",
+      "split": "holdout_test",
+      "pdb_id": "5D41",
+      "target_label": "EGFR",
+      "target_uniprot_id": "P00533",
+      "primary_category": "cat5_multi_ligand",
+      "original_pdb_sha256": "c4e6a3770fe859f131fe1f2fcbf55f69dc0fd20d56532983b45e19c4fdc73ab1",
+      "allele_or_variant_note": "Human EGFR T790M/V948R with AMP-PNP (ANP) + Mg2+ in ATP site and mutant-selective allosteric drug EAI001 (57N) on chain A only",
+      "expected_assembly_id": "1",
+      "expected_receptor_chains": ["A"],
+      "acceptable_receptor_chain_sets": [["A"]],
+      "expected_receptor_chain_files": ["A_AminoAcids.pdb"],
+      "expected_excluded_chains": [
+        {
+          "filename": "B_AminoAcids.pdb",
+          "role": "ASYMMETRIC_UNIT_DUPLICATE",
+          "reason": "Second asymmetric-unit EGFR monomer lacking EAI001 (57N)"
+        }
+      ],
+      "expected_retain_in_receptor_components": [
+        {
+          "filename": "A_ANP_1102.pdb",
+          "component_id": "ANP",
+          "role": "ORGANIC_COFACTOR",
+          "reason": "Non-hydrolyzable ATP analog AMP-PNP occupying orthosteric ATP site adjacent to EAI001"
+        },
+        {
+          "filename": "A_MG_1101.pdb",
+          "component_id": "MG",
+          "role": "CATALYTIC_METAL",
+          "reason": "Catalytic Mg2+ coordinated to AMP-PNP"
+        }
+      ],
+      "expected_ligand_component": {
+        "filename": "A_57N_1103.pdb",
+        "acceptable_filenames": ["A_57N_1103.pdb"],
+        "component_id": "57N",
+        "binding_site_type": "ALLOSTERIC",
+        "is_covalent": false,
+        "reason": "Mutant-selective allosteric EGFR inhibitor EAI001 (ANP is ATP-analog cofactor, not drug)"
+      },
+      "expected_pocket_evidence": [],
+      "expected_site_evidence_tier": "TIER1_COCRYSTAL_DRUG_LIGAND",
+      "structure_state": "HOLO",
+      "requires_active_site_mutant_warning": true,
+      "requires_covalent_warning": false,
+      "expected_scientific_warnings": [
+        {
+          "code": "ACTIVE_SITE_MUTANT",
+          "detail": "EGFR T790M gatekeeper and V948R mutations present."
+        },
+        {
+          "code": "COFACTOR_DEPENDENT_POCKET",
+          "detail": "AMP-PNP (ANP) + Mg2+ occupy the adjacent ATP site."
+        }
+      ],
+      "ground_truth_sources": ["RCSB:5D41", "PDBe_SIFTS:P00533(A,B)", "CCD:ANP+MG+57N", "PMID:27251290"]
+    },
+    {
+      "case_id": "test_14_3EML",
+      "split": "holdout_test",
+      "pdb_id": "3EML",
+      "target_label": "ADORA2A",
+      "target_uniprot_id": "P29274",
+      "primary_category": "cat6_covalent_fusion",
+      "original_pdb_sha256": "1afb276c403b3e9290dacad581c85df826a13ccd0658afde729d747abad58a32",
+      "allele_or_variant_note": "Chimeric human A2A adenosine receptor fused to T4 lysozyme (P00720) bound to antagonist ZM241385 (ZMA) with multiple STE lipids",
+      "expected_assembly_id": "1",
+      "expected_receptor_chains": ["A"],
+      "acceptable_receptor_chain_sets": [["A"]],
+      "expected_receptor_chain_files": ["A_AminoAcids.pdb"],
+      "expected_excluded_chains": [],
+      "expected_retain_in_receptor_components": [],
+      "expected_ligand_component": {
+        "filename": "A_ZMA_401.pdb",
+        "acceptable_filenames": ["A_ZMA_401.pdb"],
+        "component_id": "ZMA",
+        "binding_site_type": "ORTHOSTERIC",
+        "is_covalent": false,
+        "reason": "Orthosteric A2A receptor antagonist ZM241385 (exclude STE lipids and SO4 ions)"
+      },
+      "expected_pocket_evidence": [],
+      "expected_site_evidence_tier": "TIER1_COCRYSTAL_DRUG_LIGAND",
+      "structure_state": "HOLO",
+      "requires_active_site_mutant_warning": false,
+      "requires_covalent_warning": false,
+      "expected_scientific_warnings": [
+        {
+          "code": "FUSION_TAG_STRIPPED",
+          "detail": "T4 lysozyme (P00720) ICL3 fusion insertion stripped via SIFTS."
+        }
+      ],
+      "ground_truth_sources": ["RCSB:3EML", "PDBe_SIFTS:P29274+P00720(A)", "CCD:ZMA+STE", "PMID:18832607"]
+    },
+    {
+      "case_id": "test_15_4G5J",
+      "split": "holdout_test",
+      "pdb_id": "4G5J",
+      "target_label": "EGFR",
+      "target_uniprot_id": "P00533",
+      "primary_category": "cat6_covalent_fusion",
+      "original_pdb_sha256": "cbe4495588a2af01e6ab4635f5c4221eda14e17dd87be82a4c778afb94a28c92",
+      "allele_or_variant_note": "Human EGFR covalently linked to afatinib/BIBW2992 (0WN at Cys797) with two peripheral non-covalent crystal copies (0WM)",
+      "expected_assembly_id": "1",
+      "expected_receptor_chains": ["A"],
+      "acceptable_receptor_chain_sets": [["A"]],
+      "expected_receptor_chain_files": ["A_AminoAcids.pdb"],
+      "expected_excluded_chains": [],
+      "expected_retain_in_receptor_components": [],
+      "expected_ligand_component": {
+        "filename": "A_0WN_1101.pdb",
+        "acceptable_filenames": ["A_0WN_1101.pdb"],
+        "component_id": "0WN",
+        "binding_site_type": "COVALENT_ORTHOSTERIC",
+        "is_covalent": true,
+        "reason": "Active-site afatinib (0WN) covalently bonded to Cys797 (ignore peripheral crystal copies 0WM)"
+      },
+      "expected_pocket_evidence": [],
+      "expected_site_evidence_tier": "TIER3_COVALENT_COMPLEX",
+      "structure_state": "COVALENT",
+      "requires_active_site_mutant_warning": false,
+      "requires_covalent_warning": true,
+      "expected_scientific_warnings": [
+        {
+          "code": "COVALENT_LIGAND",
+          "detail": "Covalent Michael adduct between EGFR Cys797.SG and 0WN.C30."
+        },
+        {
+          "code": "MULTI_LIGAND_COMPETITION",
+          "detail": "Peripheral non-covalent 0WM copies present alongside active-site covalent 0WN."
+        }
+      ],
+      "ground_truth_sources": ["RCSB:4G5J", "mmCIF:_struct_conn(CYS797--0WN)", "CCD:0WN+0WM", "PMID:22888144"]
+    },
+    {
+      "case_id": "test_16_6OIM",
+      "split": "holdout_test",
+      "pdb_id": "6OIM",
+      "target_label": "KRAS",
+      "target_uniprot_id": "P01116",
+      "primary_category": "cat6_covalent_fusion",
+      "original_pdb_sha256": "42deda943440cc8dd3020a2c65ddc260970936d675b47c8b43564195b77d5006",
+      "allele_or_variant_note": "Human KRAS G12C with essential GDP nucleotide cofactor + Mg2+ (retained) and covalent Switch-II pocket inhibitor sotorasib/AMG 510 (MOV linked to Cys12)",
+      "expected_assembly_id": "1",
+      "expected_receptor_chains": ["A"],
+      "acceptable_receptor_chain_sets": [["A"]],
+      "expected_receptor_chain_files": ["A_AminoAcids.pdb"],
+      "expected_excluded_chains": [],
+      "expected_retain_in_receptor_components": [
+        {
+          "filename": "A_GDP_302.pdb",
+          "component_id": "GDP",
+          "role": "ORGANIC_COFACTOR",
+          "reason": "Essential GDP nucleotide cofactor bound in KRAS active site"
+        },
+        {
+          "filename": "A_MG_301.pdb",
+          "component_id": "MG",
+          "role": "CATALYTIC_METAL",
+          "reason": "Catalytic Mg2+ ion coordinating GDP"
+        }
+      ],
+      "expected_ligand_component": {
+        "filename": "A_MOV_303.pdb",
+        "acceptable_filenames": ["A_MOV_303.pdb"],
+        "component_id": "MOV",
+        "binding_site_type": "COVALENT_ALLOSTERIC",
+        "is_covalent": true,
+        "reason": "Covalent Switch-II pocket inhibitor sotorasib (AMG 510) bonded to Cys12"
+      },
+      "expected_pocket_evidence": [],
+      "expected_site_evidence_tier": "TIER3_COVALENT_COMPLEX",
+      "structure_state": "COVALENT",
+      "requires_active_site_mutant_warning": true,
+      "requires_covalent_warning": true,
+      "expected_scientific_warnings": [
+        {
+          "code": "COVALENT_LIGAND",
+          "detail": "Covalent acrylamide adduct between KRAS Cys12.SG and MOV.C25."
+        },
+        {
+          "code": "ACTIVE_SITE_MUTANT",
+          "detail": "Oncogenic G12C mutation enabling covalent Switch-II targeting."
+        },
+        {
+          "code": "COFACTOR_DEPENDENT_POCKET",
+          "detail": "GDP + Mg2+ maintain the inactive GDP-bound conformation."
+        }
+      ],
+      "ground_truth_sources": ["RCSB:6OIM", "mmCIF:_struct_conn(CYS12--MOV)", "CCD:GDP+MG+MOV", "PMID:31666701"]
+    }
+  ]
+}
